@@ -53,7 +53,7 @@ HumanEval 164문제, 생성 모델 3개, LLM judge 3개로 실행한 결과입�
 |---|---|---|---|
 | A-4 의심: 호출한 보조 함수가 정지 직후 정의되려다 잘림 | 3 | 1 | `is_prime`, `is_palindrome` 호출 후 `def is…`에서 정지 (HumanEval/39, 96, 107, 143) |
 | import 누락 | 3 | 3 | `reduce`, `re`, `hashlib`을 import 없이 사용 (HumanEval/8, 18, 131, 162) |
-| 미정의 이름 | 1 | 1 | `mean`을 정의 없이 호출, 다음에 정의한 것은 `median` (HumanEval/4) |
+| 미정의 이름 | 1 | 1 | `mean`을 정의 없이 호출하고 다음에 `median`을 정의 (CodeLlama, HumanEval/4), 정의되지 않은 변수 `x` 사용 (StarCoder2, HumanEval/113) |
 
 - A-4 의심 4건은 정지 직후 함수 이름이 `is`까지만 남아 있어 확정할 수 없다. 모두 통과한다고 가정해도 pass@1은 StarCoder2 0.299 → 0.317, CodeLlama 0.299 → 0.305이고, 두 모델이 구분되지 않는다는 결론은 그대로다.
 - 나머지 8건은 모델 측 오류다.
